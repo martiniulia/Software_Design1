@@ -1,0 +1,23 @@
+@{
+    var currentCulture = System.Globalization.CultureInfo.CurrentCulture.Name;
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "/" : $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<div style="display: inline-flex; gap: 6px; align-items: center; margin-left: 15px;">
+    <form action="/Language/Set" method="post" style="display: inline; margin: 0; padding: 0;">
+        <input type="hidden" name="culture" value="en" />
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="btn btn-sm @(currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "btn-primary" : "btn-outline-secondary")" 
+                style="border-radius: 20px; font-weight: 700; padding: 3px 12px; font-size: 0.78rem; border: 1px solid @(currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "#1a2e1a" : "#ccc"); background-color: @(currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "#1a2e1a" : "transparent"); color: @(currentCulture.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "#white" : "#eee"); cursor: pointer;">
+            EN
+        </button>
+    </form>
+    <form action="/Language/Set" method="post" style="display: inline; margin: 0; padding: 0;">
+        <input type="hidden" name="culture" value="ro" />
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="btn btn-sm @(currentCulture.StartsWith("ro", StringComparison.OrdinalIgnoreCase) ? "btn-primary" : "btn-outline-secondary")" 
+                style="border-radius: 20px; font-weight: 700; padding: 3px 12px; font-size: 0.78rem; border: 1px solid @(currentCulture.StartsWith("ro", StringComparison.OrdinalIgnoreCase) ? "#1a2e1a" : "#ccc"); background-color: @(currentCulture.StartsWith("ro", StringComparison.OrdinalIgnoreCase) ? "#1a2e1a" : "transparent"); color: @(currentCulture.StartsWith("ro", StringComparison.OrdinalIgnoreCase) ? "#white" : "#eee"); cursor: pointer;">
+            RO
+        </button>
+    </form>
+</div>

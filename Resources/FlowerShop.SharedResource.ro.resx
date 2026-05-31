@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav.Flowers" xml:space="preserve">
+    <value>Flori</value>
+  </data>
+  <data name="Nav.Bouquets" xml:space="preserve">
+    <value>Buchete</value>
+  </data>
+  <data name="Nav.Cart" xml:space="preserve">
+    <value>Coș</value>
+  </data>
+  <data name="Nav.Orders" xml:space="preserve">
+    <value>Comenzi</value>
+  </data>
+  <data name="Nav.Login" xml:space="preserve">
+    <value>Conectare</value>
+  </data>
+  <data name="Nav.Logout" xml:space="preserve">
+    <value>Deconectare</value>
+  </data>
+  <data name="Nav.Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Flowers.Title" xml:space="preserve">
+    <value>Catalog de Flori</value>
+  </data>
+  <data name="Flowers.Search" xml:space="preserve">
+    <value>Caută flori...</value>
+  </data>
+  <data name="Flowers.SortBy" xml:space="preserve">
+    <value>Sortează după Preț:</value>
+  </data>
+  <data name="Flowers.AddToCart" xml:space="preserve">
+    <value>Adaugă în Coș</value>
+  </data>
+  <data name="Flowers.Price" xml:space="preserve">
+    <value>Preț</value>
+  </data>
+  <data name="Flowers.Stock" xml:space="preserve">
+    <value>Stoc</value>
+  </data>
+  <data name="Orders.Title" xml:space="preserve">
+    <value>Comenzile Mele</value>
+  </data>
+  <data name="Orders.Status.Pending" xml:space="preserve">
+    <value>În așteptare</value>
+  </data>
+  <data name="Orders.Status.Processing" xml:space="preserve">
+    <value>În procesare</value>
+  </data>
+  <data name="Orders.Status.Delivered" xml:space="preserve">
+    <value>Livrată</value>
+  </data>
+  <data name="Orders.Status.Cancelled" xml:space="preserve">
+    <value>Anulată</value>
+  </data>
+  <data name="Cart.Title" xml:space="preserve">
+    <value>Coșul tău</value>
+  </data>
+  <data name="Cart.Checkout" xml:space="preserve">
+    <value>Finalizează</value>
+  </data>
+  <data name="Cart.Empty" xml:space="preserve">
+    <value>Coșul tău este gol.</value>
+  </data>
+  <data name="Login.Title" xml:space="preserve">
+    <value>Autentificare Cont</value>
+  </data>
+  <data name="Login.Email" xml:space="preserve">
+    <value>Adresă de Email</value>
+  </data>
+  <data name="Login.Password" xml:space="preserve">
+    <value>Parolă</value>
+  </data>
+  <data name="Login.Submit" xml:space="preserve">
+    <value>Conectare</value>
+  </data>
+  <data name="Chat.Title" xml:space="preserve">
+    <value>Chat în Timp Real</value>
+  </data>
+  <data name="Chat.Placeholder" xml:space="preserve">
+    <value>Scrie un mesaj...</value>
+  </data>
+  <data name="Chat.Send" xml:space="preserve">
+    <value>Trimite</value>
+  </data>
+  <data name="Chat.Connected" xml:space="preserve">
+    <value>Conectat</value>
+  </data>
+  <data name="Chat.Disconnected" xml:space="preserve">
+    <value>Deconectat</value>
+  </data>
+  <data name="Errors.NotFound" xml:space="preserve">
+    <value>Resursa nu a fost găsită.</value>
+  </data>
+  <data name="Errors.Unauthorized" xml:space="preserve">
+    <value>Neautorizat. Vă rugăm să vă conectați.</value>
+  </data>
+  <data name="Errors.ServerError" xml:space="preserve">
+    <value>A apărut o eroare neașteptată de server. Vă rugăm să încercați mai târziu.</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Editează</value>
+  </data>
+</root>

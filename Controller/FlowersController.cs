@@ -6,9 +6,12 @@ namespace FlowerShop.Controllers;
 public class FlowersController : Controller
 {
     private readonly IFlowerService _flowerService;
-    public FlowersController(IFlowerService flowerService)
+    private readonly Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> _localizer;
+
+    public FlowersController(IFlowerService flowerService, Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> localizer)
     {
         _flowerService = flowerService;
+        _localizer = localizer;
     }
     private bool IsAdmin() => HttpContext.Session.GetString("UserRole") == "Admin";
     private bool CanManageFlowers() => IsAdmin();
@@ -16,21 +19,37 @@ public class FlowersController : Controller
     [AllowAnonymous]
     public async Task<IActionResult> Index(string? search, string? sortBy, bool ascending = true)
     {
-        ViewBag.Search = search;
-        ViewBag.SortBy = sortBy;
-        ViewBag.Ascending = ascending;
-        ViewBag.IsAdmin = IsAdmin();
-        ViewBag.CanManage = CanManageFlowers();
-        return View(await _flowerService.GetIndexDataAsync(search, sortBy, ascending));
+        try
+        {
+            ViewBag.Search = search;
+            ViewBag.SortBy = sortBy;
+            ViewBag.Ascending = ascending;
+            ViewBag.IsAdmin = IsAdmin();
+            ViewBag.CanManage = CanManageFlowers();
+            return View(await _flowerService.GetIndexDataAsync(search, sortBy, ascending));
+        }
+        catch (Exception)
+        {
+            TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+            return View("Error");
+        }
     }
 
     [AllowAnonymous]
     public async Task<IActionResult> Details(int id)
     {
-        var flower = await _flowerService.GetDetailsAsync(id);
-        if (flower == null) return NotFound();
-        ViewBag.CanManage = CanManageFlowers();
-        return View(flower);
+        try
+        {
+            var flower = await _flowerService.GetDetailsAsync(id);
+            if (flower == null) return NotFound();
+            ViewBag.CanManage = CanManageFlowers();
+            return View(flower);
+        }
+        catch (Exception)
+        {
+            TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+            return RedirectToAction(nameof(Index));
+        }
     }
 
     [Authorize(Roles = "Admin")]
@@ -49,8 +68,16 @@ public class FlowersController : Controller
         if (!CanManageFlowers()) return Forbid();
         if (ModelState.IsValid)
         {
-            await _flowerService.CreateAsync(flower);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                await _flowerService.CreateAsync(flower);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception)
+            {
+                TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+                return RedirectToAction(nameof(Index));
+            }
         }
         ViewBag.Categories = await _flowerService.GetCategoriesAsync();
         ViewBag.Florists = await _flowerService.GetFloristsAsync();
@@ -76,9 +103,17 @@ public class FlowersController : Controller
         if (id != flower.Id) return NotFound();
         if (ModelState.IsValid)
         {
-            var updated = await _flowerService.UpdateAsync(id, flower);
-            if (!updated) return NotFound();
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                var updated = await _flowerService.UpdateAsync(id, flower);
+                if (!updated) return NotFound();
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception)
+            {
+                TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+                return RedirectToAction(nameof(Index));
+            }
         }
         ViewBag.Categories = await _flowerService.GetCategoriesAsync();
         ViewBag.Florists = await _flowerService.GetFloristsAsync();
@@ -90,7 +125,15 @@ public class FlowersController : Controller
     public async Task<IActionResult> Delete(int id)
     {
         if (!IsAdmin()) return Forbid();
-        await _flowerService.DeleteAsync(id);
-        return RedirectToAction(nameof(Index));
+        try
+        {
+            await _flowerService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception)
+        {
+            TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

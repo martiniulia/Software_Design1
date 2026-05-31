@@ -1,0 +1,52 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = localizer["Chat.Title"];
+    var isAuthenticated = Context.Session.GetString("UserEmail") != null;
+    var userEmail = Context.Session.GetString("UserEmail") ?? "";
+}
+
+<div style="max-width: 800px; margin: 40px auto; padding: 0 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="background: white; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; overflow: hidden; display: flex; flex-direction: column; height: 600px;">
+        
+        <!-- Header -->
+        <div style="background: #1a2e1a; padding: 20px; color: white; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <h3 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 1.6rem;">@localizer["Chat.Title"]</h3>
+            <span id="chat-status" class="badge bg-danger" style="padding: 6px 12px; font-size: 0.8rem; font-weight: 600; border-radius: 20px; border: none;">
+                @localizer["Chat.Disconnected"]
+            </span>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="messagesList" style="flex: 1; padding: 20px; overflow-y: auto; background: #faf9f6; display: flex; flex-direction: column; gap: 15px;">
+            <!-- Message balloons will render dynamically -->
+        </div>
+
+        <!-- Footer / Input Area -->
+        <div style="padding: 15px 20px; background: white; border-top: 1px solid #eee;">
+            @if (isAuthenticated)
+            {
+                <div class="input-group" style="display: flex;">
+                    <input type="text" id="messageInput" class="form-control" placeholder="@localizer["Chat.Placeholder"]" style="flex: 1; padding: 12px; border-radius: 8px 0 0 8px; border: 1px solid #ddd; outline: none;" />
+                    <button class="btn btn-success" id="sendBtn" style="background: #1a2e1a; color: white; border: none; padding: 0 25px; border-radius: 0 8px 8px 0; font-weight: 600; cursor: pointer;">
+                        @localizer["Chat.Send"]
+                    </button>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-2 text-muted" style="font-size: 0.95rem;">
+                    <a href="/Account/Login" style="color: #1a2e1a; font-weight: 600; text-decoration: none; border-bottom: 1px dashed #1a2e1a;">Log in</a> to participate in the chat.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    const currentUserEmail = '@userEmail';
+    const labelConnected = '@localizer["Chat.Connected"]';
+    const labelDisconnected = '@localizer["Chat.Disconnected"]';
+</script>
+
+<script src="~/microsoft/signalr/dist/browser/signalr.js"></script>
+<script src="~/js/chat.js"></script>

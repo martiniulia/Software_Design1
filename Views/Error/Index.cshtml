@@ -1,0 +1,17 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = localizer["Errors.ServerError"];
+}
+
+<div style="max-width: 600px; margin: 80px auto; text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="font-size: 5rem; margin-bottom: 20px;">🥀</div>
+    <h2 style="font-family: 'Playfair Display', serif; color: #1a2e1a; font-size: 2.2rem; margin-bottom: 15px;">
+        @localizer["Errors.ServerError"]
+    </h2>
+    <p style="color: #666; font-size: 1.05rem; line-height: 1.6; margin-bottom: 35px;">
+        We apologize for the inconvenience. A server exception occurred while handling your request.
+    </p>
+    <a href="/" class="btn btn-primary" style="background: #1a2e1a; border: none; padding: 12px 30px; font-weight: 600; border-radius: 8px; text-decoration: none; color: white; display: inline-block;">
+        Go Back Home
+    </a>
+</div>

@@ -4,10 +4,16 @@ using FlowerShop.Repositories;
 using FlowerShop.Repositories.Interfaces;
 using FlowerShop.Services;
 using FlowerShop.Services.Interfaces;
+using FlowerShop.Extensions;
+using FlowerShop.Hubs;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Conventions.Add(new ApiControllerRouteConvention());
+});
 builder.Services.AddDistributedMemoryCache();
 
 builder.Services.AddHttpClient("CatalogService", client =>
@@ -80,7 +86,32 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.AccessDeniedPath = "/Account/Login";
     });
 builder.Services.AddAuthorization();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ApiCorsPolicy", policy =>
+    {
+        policy.SetIsOriginAllowed(origin => true)
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+    });
+});
+
+builder.Services.AddSignalR();
+
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(options => {
+    var supported = new[] { new System.Globalization.CultureInfo("en"), new System.Globalization.CultureInfo("ro") };
+    options.DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture("en");
+    options.SupportedCultures = supported;
+    options.SupportedUICultures = supported;
+    options.RequestCultureProviders.Insert(0, new Microsoft.AspNetCore.Localization.CookieRequestCultureProvider());
+});
+
 var app = builder.Build();
+
+app.UseMiddleware<ErrorHandlingMiddleware>();
 
 using (var scope = app.Services.CreateScope())
 {
@@ -93,13 +124,29 @@ using (var scope = app.Services.CreateScope())
     eventBus.Subscribe(updatedHandler);
     eventBus.Subscribe(deletedHandler);
 }
+
 app.UseStaticFiles();
 app.UseRouting();
+
+app.UseCors("ApiCorsPolicy");
+var locOptions = app.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<RequestLocalizationOptions>>().Value;
+app.UseRequestLocalization(locOptions);
 app.UseSession();
 app.UseMiddleware<SessionAuthMiddleware>();
+
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapHub<ChatHub>("/hubs/chat");
+
+app.MapGet("/client", async context =>
+{
+    context.Response.Redirect("/client/index.html");
+    await Task.CompletedTask;
+});
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Flowers}/{action=Index}/{id?}");
+
 app.Run();

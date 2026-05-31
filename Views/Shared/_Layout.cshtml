@@ -26,10 +26,11 @@
     <nav class="navbar">
         <a href="/" class="nav-brand">🌸 Flower <span>Shop</span></a>
 
-        <div style="display: flex; flex: 1;">
-            <a href="/Flowers" class="nav-link">Flowers</a>
-            <a href="/Bouquets" class="nav-link">Bouquets</a>
-            <a href="/Cart" class="nav-link">Cart</a>
+        <div style="display: flex; flex: 1; align-items: center;">
+            <a href="/Flowers" class="nav-link">@localizer["Nav.Flowers"]</a>
+            <a href="/Bouquets" class="nav-link">@localizer["Nav.Bouquets"]</a>
+            <a href="/Cart" class="nav-link">@localizer["Nav.Cart"]</a>
+            <a href="/Chat" class="nav-link">@localizer["Chat.Title"]</a>
 
             @* Verificam rolul cu atentie sa nu crape *@
             @{
@@ -38,7 +39,7 @@
 
             @if (userRole == "Admin")
             {
-                    <a href="/Admin" class="nav-link">Management</a>
+                    <a href="/Admin" class="nav-link">@localizer["Nav.Admin"]</a>
             }
             @if (userRole == "Florist")
             {
@@ -46,22 +47,25 @@
             }
             else if (userRole == "Client")
             {
-                    <a href="/Orders/History" class="nav-link">My Orders</a>
+                    <a href="/Orders/History" class="nav-link">@localizer["Nav.Orders"]</a>
             }
         </div>
 
-        <div style="margin-left: auto;">
+        <div style="margin-left: auto; display: flex; align-items: center;">
             @if (Context.Session.GetInt32("UserId") == null)
             {
-                    <a href="/Account/Login" class="nav-link">Login</a>
+                    <a href="/Account/Login" class="nav-link">@localizer["Nav.Login"]</a>
             }
             else
             {
                     <span style="margin-right: 10px;">Hi, @Context.Session.GetString("Username")</span>
-                    <a href="/Account/Logout" class="nav-link">Logout</a>
+                    <a href="/Account/Logout" class="nav-link">@localizer["Nav.Logout"]</a>
             }
+            <partial name="_LanguageSwitcher" />
         </div>
     </nav>
+
+    <partial name="_ErrorBanner" />
 
     <div class="page-wrapper">
         @RenderBody()

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="0" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="2" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav.Flowers" xml:space="preserve">
+    <value>Flowers</value>
+  </data>
+  <data name="Nav.Bouquets" xml:space="preserve">
+    <value>Bouquets</value>
+  </data>
+  <data name="Nav.Cart" xml:space="preserve">
+    <value>Cart</value>
+  </data>
+  <data name="Nav.Orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Nav.Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Nav.Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Nav.Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Flowers.Title" xml:space="preserve">
+    <value>Flower Collection</value>
+  </data>
+  <data name="Flowers.Search" xml:space="preserve">
+    <value>Search flowers...</value>
+  </data>
+  <data name="Flowers.SortBy" xml:space="preserve">
+    <value>Sort by Price:</value>
+  </data>
+  <data name="Flowers.AddToCart" xml:space="preserve">
+    <value>Add to Cart</value>
+  </data>
+  <data name="Flowers.Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="Flowers.Stock" xml:space="preserve">
+    <value>Stock</value>
+  </data>
+  <data name="Orders.Title" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Orders.Status.Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Orders.Status.Processing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="Orders.Status.Delivered" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="Orders.Status.Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Cart.Title" xml:space="preserve">
+    <value>Your Cart</value>
+  </data>
+  <data name="Cart.Checkout" xml:space="preserve">
+    <value>Checkout</value>
+  </data>
+  <data name="Cart.Empty" xml:space="preserve">
+    <value>Your cart is empty.</value>
+  </data>
+  <data name="Login.Title" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Login.Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Login.Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Login.Submit" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="Chat.Title" xml:space="preserve">
+    <value>Real-Time Chat</value>
+  </data>
+  <data name="Chat.Placeholder" xml:space="preserve">
+    <value>Type a message...</value>
+  </data>
+  <data name="Chat.Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Chat.Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="Chat.Disconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Errors.NotFound" xml:space="preserve">
+    <value>Resource not found.</value>
+  </data>
+  <data name="Errors.Unauthorized" xml:space="preserve">
+    <value>Unauthorized. Please log in.</value>
+  </data>
+  <data name="Errors.ServerError" xml:space="preserve">
+    <value>An unexpected error occurred. Please try again later.</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+</root>

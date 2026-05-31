@@ -5,7 +5,7 @@
 }
 
 <div style="max-width: 960px; margin: 40px auto; padding: 0 20px; font-family: 'Playfair Display', serif;">
-    <h2 style="color: #1a2e1a; margin-bottom: 20px;">Your Cart</h2>
+    <h2 style="color: #1a2e1a; margin-bottom: 20px;">@localizer["Cart.Title"]</h2>
     @if (TempData["CartError"] is string cartError)
     {
         <div style="margin-bottom: 14px; background:#fdeaea; color:#a33; border:1px solid #f2c7c7; border-radius:8px; padding:10px 12px; font-family:'Segoe UI',sans-serif;">
@@ -15,7 +15,7 @@
 
     @if (!Model.Any())
     {
-        <p style="font-family: 'Segoe UI', sans-serif; color: #555;">Your cart is empty.</p>
+        <p style="font-family: 'Segoe UI', sans-serif; color: #555;">@localizer["Cart.Empty"]</p>
         <a href="/Flowers/Index" style="display: inline-block; text-decoration: none; background: #1a2e1a; color: #fff; padding: 10px 16px; border-radius: 4px; font-family: 'Segoe UI', sans-serif;">Continue shopping</a>
     }
     else
@@ -51,7 +51,7 @@
                 </a>
                 <form asp-controller="Cart" asp-action="PlaceOrder" method="post" style="flex: 1;">
                     <button type="submit" style="background: #1a2e1a; color: #fff; border: none; padding: 11px 16px; border-radius: 4px; cursor: pointer; width: 100%;">
-                        Place Order
+                        @localizer["Cart.Checkout"]
                     </button>
                 </form>
             </div>

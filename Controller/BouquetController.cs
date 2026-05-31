@@ -1,31 +1,50 @@
-﻿using FlowerShop.Models;
+using FlowerShop.Models;
 using FlowerShop.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 namespace FlowerShop.Controllers;
 public class BouquetsController : Controller
 {
     private readonly IBouquetService _bouquetService;
-    public BouquetsController(IBouquetService bouquetService)
+    private readonly Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> _localizer;
+
+    public BouquetsController(IBouquetService bouquetService, Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> localizer)
     {
         _bouquetService = bouquetService;
+        _localizer = localizer;
     }
     private bool IsAdmin() => HttpContext.Session.GetString("UserRole") == "Admin";
     private bool IsLoggedIn() => HttpContext.Session.GetInt32("UserId") != null;
     private bool CanManage() => IsAdmin();
     public async Task<IActionResult> Index(string? search)
     {
-        ViewBag.Search = search;
-        ViewBag.CanManage = CanManage();
-        ViewBag.IsLoggedIn = IsLoggedIn();
-        return View(await _bouquetService.GetIndexDataAsync(search));
+        try
+        {
+            ViewBag.Search = search;
+            ViewBag.CanManage = CanManage();
+            ViewBag.IsLoggedIn = IsLoggedIn();
+            return View(await _bouquetService.GetIndexDataAsync(search));
+        }
+        catch (Exception)
+        {
+            TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+            return View("Error");
+        }
     }
     public async Task<IActionResult> Details(int id)
     {
-        var bouquet = await _bouquetService.GetDetailsAsync(id);
-        if (bouquet == null) return NotFound();
-        ViewBag.CanManage = CanManage();
-        ViewBag.IsLoggedIn = IsLoggedIn();
-        return View(bouquet);
+        try
+        {
+            var bouquet = await _bouquetService.GetDetailsAsync(id);
+            if (bouquet == null) return NotFound();
+            ViewBag.CanManage = CanManage();
+            ViewBag.IsLoggedIn = IsLoggedIn();
+            return View(bouquet);
+        }
+        catch (Exception)
+        {
+            TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+            return RedirectToAction(nameof(Index));
+        }
     }
     public async Task<IActionResult> Create()
     {
@@ -39,8 +58,16 @@ public class BouquetsController : Controller
         if (!CanManage()) return Forbid();
         if (ModelState.IsValid)
         {
-            var id = await _bouquetService.CreateAsync(bouquet, flowerIds ?? new List<int>(), quantities ?? new List<int>());
-            return RedirectToAction(nameof(Details), new { id });
+            try
+            {
+                var id = await _bouquetService.CreateAsync(bouquet, flowerIds ?? new List<int>(), quantities ?? new List<int>());
+                return RedirectToAction(nameof(Details), new { id });
+            }
+            catch (Exception)
+            {
+                TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+                return RedirectToAction(nameof(Index));
+            }
         }
         ViewBag.Flowers = await _bouquetService.GetAvailableFlowersAsync();
         return View(bouquet);
@@ -60,9 +87,17 @@ public class BouquetsController : Controller
         if (id != bouquet.Id) return NotFound();
         if (ModelState.IsValid)
         {
-            var updated = await _bouquetService.UpdateAsync(id, bouquet);
-            if (!updated) return NotFound();
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                var updated = await _bouquetService.UpdateAsync(id, bouquet);
+                if (!updated) return NotFound();
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception)
+            {
+                TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+                return RedirectToAction(nameof(Index));
+            }
         }
         ViewBag.Flowers = await _bouquetService.GetAvailableFlowersAsync();
         return View(bouquet);
@@ -71,7 +106,15 @@ public class BouquetsController : Controller
     public async Task<IActionResult> Delete(int id)
     {
         if (!IsAdmin()) return Forbid();
-        await _bouquetService.DeleteAsync(id);
-        return RedirectToAction(nameof(Index));
+        try
+        {
+            await _bouquetService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception)
+        {
+            TempData["ErrorMessage"] = _localizer["Errors.ServerError"];
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
